@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+    --bg-color: rgb(16, 16, 16);
+    --color: rgb(243, 243, 243);
+    --bg-task-color: rgb(89, 89, 89);
+    --bg-modal-color: rgb(41, 40, 40);
+    --para-color: rgb(161, 161, 161);
+    --primary-font-family: "Inter", sans-serif;
+    --bg-btn-color: rgb(218, 19, 19);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    color: var(--color);
+    font-family: var(--primary-font-family);
+}
+
+main {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.name svg {
+    max-width: 100%;
+    height: auto;
+}
+
+nav button {
+    background-color: var(--bg-btn-color);
+    color: var(--color);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: 800;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+section.board {
+    padding: 0 30px 30px 30px;
+    display: flex;
+    flex-grow: 1;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: stretch;
+    min-height: 0;
+}
+
+section .task-column {
+    background-color: rgb(54, 54, 54);
+    flex: 1;
+    width: 100%;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.heading {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.left {
+    font-weight: 700;
+}
+
+section .task-column .task {
+    background-color: var(--bg-task-color);
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: grab;
+    overflow-wrap: anywhere;
+    flex-shrink: 0;
+}
+
+section .task-column .task h2 {
+    font-size: 1.1rem;
+}
+
+section .task-column .task p {
+    color: var(--para-color);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+section .task-column .task button {
+    align-self: flex-end;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--bg-btn-color);
+    color: var(--color);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+section .task-column.hover-over {
+    border: 2px dashed var(--color);
+    transform: scale(1.01);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal .bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.modal .center {
+    position: relative;
+    background-color: var(--bg-modal-color);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 30px;
+    border-radius: 16px;
+    z-index: 1010;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.modal input, .modal textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    background-color: var(--bg-task-color);
+    color: var(--color);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.modal textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.modal input::placeholder, .modal textarea::placeholder {
+    color: rgb(180, 180, 180);
+}
+
+.modal button {
+    background-color: var(--bg-btn-color);
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    color: var(--color);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.hover:hover {
+    transform: scale(1.03);
+}
+
+.hover:active {
+    transform: scale(0.97);
+}
+
+section .task-column::-webkit-scrollbar {
+    width: 6px;
+}
+section .task-column::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+
+@media screen and (max-width: 800px) {
+    main {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    nav {
+        padding: 15px 20px;
+    }
+
+    section.board {
+        padding: 15px 20px;
+        gap: 15px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .name {
+        display: flex;
+        justify-content: center;
+    }
+
+    nav button {
+        width: 100%;
+    }
+
+    section.board {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    section .task-column {
+        min-height: 200px;
+    }
+
+    .modal .center {
+        padding: 25px 20px;
+    }
+}

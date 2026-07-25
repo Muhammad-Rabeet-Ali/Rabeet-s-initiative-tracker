@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rabeet’s Initiative Tracker</title>
+    <link href="style.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23101010%22/><g transform=%22translate(16, 12)%22><rect x=%220%22 y=%220%22 width=%228%22 height=%2240%22 fill=%22%23DA1313%22 rx=%222%22/><path d=%22M 8 6 L 24 6 C 34 6, 34 24, 24 24 L 8 24%22 fill=%22none%22 stroke=%22%23F3F3F3%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/><path d=%22M 20 24 L 36 40%22 fill=%22none%22 stroke=%22%23DA1313%22 stroke-width=%228%22 stroke-linecap=%22round%22/></g></svg>">
+</head>
+<body>
+    <main>
+        <nav>
+    <div class="name">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 70" width="280" height="55" style="display: block;">
+       
+          <g transform="translate(5, 5)">
+
+            <rect x="0" y="0" width="10" height="50" fill="#DA1313" rx="3"/>
+
+            <path d="M 10 7 L 30 7 C 42 7, 42 30, 30 30 L 10 30" fill="none" stroke="#F3F3F3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            
+            <path d="M 25 30 L 45 50" fill="none" stroke="#DA1313" stroke-width="10" stroke-linecap="round"/>
+          </g>
+          
+          
+          <text x="70" y="32" font-family="'Inter', sans-serif" font-size="22" font-weight="900" fill="#F3F3F3" letter-spacing="1">RABEET’S</text>
+          <text x="70" y="52" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#A1A1A1" letter-spacing="3">INITIATIVE TRACKER</text>
+        </svg>
+    </div>
+    <button class="hover" id="toggle-modal">Add new Task</button>
+</nav>
+        <section class="board">
+            <div id="todo" class="task-column">
+                <div class="heading">
+                    <div class="left">To-Do</div>
+                    <div class="right">Count: <span class="counter">0</span></div>
+                </div>
+            </div>
+            <div id="progress" class="task-column">
+                <div class="heading">
+                    <div class="left">In Progress</div>
+                    <div class="right">Count: <span class="counter">0</span></div>
+                </div>
+            </div>
+            <div id="done" class="task-column">
+                <div class="heading">
+                    <div class="left">Done</div>
+                    <div class="right">Count: <span class="counter">0</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="modal add-new-task">
+        <div class="bg"></div>
+        <form class="center" id="task-form">
+        <input maxlength="40" autocomplete="off" id="inp" required type="text" placeholder="Task title.">
+        <textarea maxlength = "220" id="textarea" placeholder="Task Description"></textarea>
+        <button type="submit" id="add-new-task" class="add-task-btn hover">Add Task</button>            
+        </form>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
